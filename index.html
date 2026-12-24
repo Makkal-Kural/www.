@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>மக்கள் குரல் (MAKKAL KURAL)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f2942',
+            navyLight: '#183d61',
+            navyDark: '#091b2d',
+            gold: '#c9a227',
+            goldLight: '#e6c65b',
+            civicGreen: '#1b5e20',
+          },
+          fontFamily: {
+            tamil: ['"Noto Sans Tamil"', 'Poppins', 'sans-serif'],
+            sans: ['Poppins', '"Noto Sans Tamil"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      scroll-behavior: smooth;
+    }
+    .tricolor-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #ff9933 0% 33.3%, #ffffff 33.3% 66.6%, #138808 66.6% 100%);
+    }
+    .emblem-ring {
+      box-shadow: 0 0 0 2.5px #c9a227, 0 6px 16px rgba(15, 41, 66, 0.25);
+    }
+    .portrait-frame {
+      box-shadow: 0 20px 40px -12px rgba(9, 27, 45, 0.55), 0 0 0 3px rgba(201, 162, 39, 0.85);
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker:hover { animation-play-state: paused; }
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Tricolor Strip -->
+  <div class="tricolor-bar w-full"></div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-gold">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo & Title -->
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-left group shrink-0">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white emblem-ring flex items-center justify-center overflow-hidden group-hover:scale-105 transition">
+            <img id="headerLogoImg" src="./logo.png" alt="MAKKAL KURAL" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden');" />
+            <svg id="headerLogoFallback" viewBox="0 0 120 120" class="hidden w-full h-full" aria-label="MAKKAL KURAL">
+              <circle cx="60" cy="60" r="57" fill="#ffffff" stroke="#0f2942" stroke-width="3"/>
+              <circle cx="60" cy="60" r="51" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+              <defs>
+                <path id="mkTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+                <path id="mkBotArc" d="M 102,62 A 42,42 0 1,1 18,62" />
+              </defs>
+              <text font-size="9.2" font-weight="800" fill="#0f2942" letter-spacing="1.2">
+                <textPath href="#mkTopArc" startOffset="50%" text-anchor="middle">MAKKAL KURAL</textPath>
+              </text>
+              <text font-size="8.8" font-weight="800" fill="#0f2942">
+                <textPath href="#mkBotArc" startOffset="50%" text-anchor="middle">மக்கள் குரல்</textPath>
+              </text>
+              <polygon points="36,54 60,36 84,54" fill="#c9a227"/>
+              <rect x="38" y="54" width="44" height="22" rx="1.5" fill="#0f2942"/>
+            </svg>
+          </div>
+          <div>
+            <div id="brandTitle" class="text-navy font-extrabold text-lg sm:text-xl leading-tight">மக்கள் குரல்</div>
+            <div class="text-gold font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase">MAKKAL KURAL</div>
+          </div>
+        </button>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+          <button onclick="navigate('home')" class="px-3 py-2 rounded-lg text-navy hover:bg-navy/5 flex items-center gap-1.5">
+            <i class="fa-solid fa-house text-gold"></i> <span data-i18n="navHome">முகப்பு</span>
+          </button>
+          <button onclick="navigate('submit')" class="px-3 py-2 rounded-lg text-navy hover:bg-navy/5 flex items-center gap-1.5">
+            <i class="fa-solid fa-file-pen text-gold"></i> <span data-i18n="navSubmit">புகார் அளிக்க</span>
+          </button>
+          <button onclick="navigate('track')" class="px-3 py-2 rounded-lg text-navy hover:bg-navy/5 flex items-center gap-1.5">
+            <i class="fa-solid fa-magnifying-glass-location text-gold"></i> <span data-i18n="navTrack">புகார் நிலை</span>
+          </button>
+          <button onclick="navigate('plans')" class="px-3 py-2 rounded-lg text-navy hover:bg-navy/5 flex items-center gap-1.5">
+            <i class="fa-solid fa-rocket text-gold"></i> <span data-i18n="navPlans">செயல்திட்டங்கள்</span>
+          </button>
+          <button onclick="navigate('announcements')" class="px-3 py-2 rounded-lg text-navy hover:bg-navy/5 flex items-center gap-1.5">
+            <i class="fa-solid fa-bullhorn text-gold"></i> <span data-i18n="navAnnouncements">அறிவிப்புகள்</span>
+          </button>
+          <button onclick="navigate('contact')" class="px-3 py-2 rounded-lg text-navy hover:bg-navy/5 flex items-center gap-1.5">
+            <i class="fa-solid fa-envelope-open-text text-gold"></i> <span data-i18n="navContact">தொடர்புக்கு</span>
+          </button>
+          <button id="staffNavBtn" onclick="navigate('admin')" class="hidden px-3 py-2 rounded-lg bg-amber-100 text-navy border border-gold/50 flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-gold"></i> <span id="staffNavLabel">டாஷ்போர்டு</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls: Language Toggle + Auth/Profile + Mobile -->
+        <div class="flex items-center gap-2">
+          <!-- Language Switcher Button -->
+          <button id="langToggleBtn" onclick="toggleLanguage()" class="border-2 border-gold bg-amber-50 hover:bg-gold hover:text-navy text-navy text-xs font-extrabold px-3 py-2 rounded-full transition flex items-center gap-1.5 shrink-0" title="Switch Language">
+            <i class="fa-solid fa-language"></i>
+            <span id="langToggleText">EN</span>
+          </button>
+
+          <button id="authLoginBtn" onclick="openAuthModal('login')" class="bg-navy hover:bg-navyLight text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-full shadow flex items-center gap-2">
+            <i class="fa-solid fa-right-to-bracket text-goldLight"></i>
+            <span class="hidden sm:inline" data-i18n="loginRegister">உள்நுழைவு / பதிவு</span>
+            <span class="sm:hidden" data-i18n="loginShort">உள்நுழைவு</span>
+          </button>
+
+          <div id="authProfileArea" class="hidden relative">
+            <button onclick="toggleProfileDropdown()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 border border-gold/70 rounded-full pl-1 pr-3 py-1 shadow-sm">
+              <div id="headerAvatar" class="w-8 h-8 rounded-full bg-navy text-goldLight font-bold flex items-center justify-center text-sm border-2 border-gold overflow-hidden">அ</div>
+              <span id="headerUserName" class="hidden sm:inline text-xs font-bold text-navy max-w-[110px] truncate">பயனர்</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-navy"></i>
+            </button>
+            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-2xl border border-slate-200 py-2 z-50">
+              <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50">
+                <div id="ddName" class="font-bold text-navy text-sm truncate">பயனர்</div>
+                <div id="ddRole" class="text-[11px] text-gold font-bold uppercase">USER</div>
+              </div>
+              <button onclick="navigate('profile'); toggleProfileDropdown(true);" class="w-full text-left px-4 py-2.5 text-sm text-navy hover:bg-slate-50">
+                <i class="fa-solid fa-user-circle text-gold mr-2"></i> <span data-i18n="profile">சுயவிவரம்</span>
+              </button>
+              <button onclick="logoutUser()" class="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 font-semibold">
+                <i class="fa-solid fa-right-from-bracket mr-2"></i> <span data-i18n="logout">வெளியேறு</span>
+              </button>
+            </div>
+          </div>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-navy hover:bg-slate-100" aria-label="Menu">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div id="mobileMenu" class="hidden lg:hidden pt-3 pb-2 border-t border-slate-200 mt-3 flex flex-col gap-1">
+        <button onclick="navigate('home')" class="text-left px-3 py-2.5 rounded-lg text-navy hover:bg-slate-100 font-semibold" data-i18n="navHome">முகப்பு</button>
+        <button onclick="navigate('submit')" class="text-left px-3 py-2.5 rounded-lg text-navy hover:bg-slate-100 font-semibold" data-i18n="navSubmit">புகார் அளிக்க</button>
+        <button onclick="navigate('track')" class="text-left px-3 py-2.5 rounded-lg text-navy hover:bg-slate-100 font-semibold" data-i18n="navTrack">புகார் நிலை</button>
+        <button onclick="navigate('plans')" class="text-left px-3 py-2.5 rounded-lg text-navy hover:bg-slate-100 font-semibold" data-i18n="navPlans">செயல்திட்டங்கள்</button>
+        <button onclick="navigate('announcements')" class="text-left px-3 py-2.5 rounded-lg text-navy hover:bg-slate-100 font-semibold" data-i18n="navAnnouncements">அறிவிப்புகள்</button>
+        <button onclick="navigate('contact')" class="text-left px-3 py-2.5 rounded-lg text-navy hover:bg-slate-100 font-semibold" data-i18n="navContact">தொடர்புக்கு</button>
+        <button onclick="openAuthModal('admin')" class="text-left px-3 py-2.5 rounded-lg text-navy bg-amber-50 font-semibold" data-i18n="staffLogin">அட்மின் / மேனேஜர் உள்நுழைவு</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Home Button -->
+  <button id="floatingHomeBtn" onclick="navigate('home')" class="hidden fixed bottom-5 left-5 z-30 bg-navy hover:bg-navyLight text-white border-2 border-gold px-4 py-2.5 rounded-full shadow-xl font-bold text-xs sm:text-sm flex items-center gap-2">
+    <i class="fa-solid fa-house text-goldLight"></i> <span data-i18n="navHome">முகப்பு</span>
+  </button>
+
+  <main class="flex-grow">
+    <!-- HOME -->
+    <section id="view-home" class="view-section fade-in">
+      <div class="relative bg-gradient-to-br from-navy via-navyLight to-navyDark text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 py-12 sm:py-16 flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-14">
+          <div class="flex-1 text-center lg:text-left max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/60 text-goldLight px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-5">
+              <i class="fa-solid fa-hands-praying"></i> <span data-i18n="heroBadge">மக்கள் சேவைக்கு அர்ப்பணிக்கப்பட்ட தளம்</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-5" data-i18n="heroTitle">
+              வணக்கம்! மக்கள் குரல் தளம் உங்களை அன்புடன் வரவேற்கிறது.
+            </h1>
+            <div class="bg-white/5 border-l-4 border-gold rounded-r-2xl p-4 sm:p-5 mb-7 text-left">
+              <p class="text-slate-100 text-sm sm:text-base leading-relaxed" data-i18n="heroMessage">
+                நம் ஊரின் வளர்ச்சியே என் முதல் இலக்கு. உங்கள் பகுதியின் குறைகள், கோரிக்கைகள் மற்றும் ஆலோசனைகளை இங்கு தயங்காமல் பதிவு செய்யுங்கள். உங்களின் குரலாக நின்று, ஒவ்வொரு பிரச்சனைக்கும் விரைவான தீர்வு காண என்னால் முடிந்த அனைத்தையும் செய்வேன் என மனதார வாக்குறுதி அளிக்கிறேன்.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <button onclick="navigate('submit')" class="bg-gold hover:bg-goldLight text-navy font-extrabold px-6 py-3.5 rounded-xl shadow-lg flex items-center gap-2">
+                <i class="fa-solid fa-file-pen"></i> <span data-i18n="ctaSubmit">புகார் பதிவு செய்க</span>
+              </button>
+              <button onclick="navigate('track')" class="bg-white/10 hover:bg-white/20 border border-white/40 text-white font-bold px-6 py-3.5 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass-location text-goldLight"></i> <span data-i18n="ctaTrack">புகார் நிலை அறிக</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full max-w-[290px] sm:max-w-[330px] shrink-0">
+            <div class="bg-white/10 rounded-3xl p-3 portrait-frame">
+              <div class="relative rounded-2xl overflow-hidden bg-[#ebe3d5] aspect-[3/4]">
+                <img id="heroPortraitImg" src="./leader.jpg" alt="மு.லா.முஹம்மது ஹாரிஸ்" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); document.getElementById('heroPortraitFallback').classList.remove('hidden');" />
+                <div id="heroPortraitFallback" class="hidden w-full h-full flex flex-col items-center justify-center text-navy p-6 text-center">
+                  <i class="fa-solid fa-hands-praying text-5xl text-gold mb-3"></i>
+                  <div class="font-bold text-sm">leader.jpg</div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navyDark/95 via-navyDark/75 to-transparent pt-10 pb-3.5 px-3 text-center">
+                  <div class="text-goldLight font-extrabold text-sm sm:text-base tracking-wide" data-i18n="leaderName">மு.லா.முஹம்மது ஹாரிஸ்</div>
+                  <div class="text-white text-[11px] sm:text-xs font-medium mt-0.5" data-i18n="leaderCaption">வணக்கம் • உங்கள் குரலாக நான் இருப்பேன்</div>
+                </div>
+              </div>
+              <div class="text-center pt-3 pb-1 text-goldLight font-bold text-xs sm:text-sm" data-i18n="portraitSub">
+                வணக்கம் • உங்கள் குரல்
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticker -->
+      <div class="bg-navyDark text-white py-2.5 border-y border-gold/40">
+        <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+          <span class="bg-gold text-navy text-xs font-extrabold px-2.5 py-1 rounded shrink-0" data-i18n="tickerBadge">அறிவிப்பு</span>
+          <div class="ticker-wrap flex-1 text-xs sm:text-sm">
+            <div id="tickerText" class="ticker"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-navy">
+          <div class="text-xs text-slate-500 font-semibold" data-i18n="statTotal">மொத்தப் புகார்கள்</div>
+          <div id="statTotal" class="text-3xl font-extrabold text-navy mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-amber-500">
+          <div class="text-xs text-slate-500 font-semibold" data-i18n="statPending">பரிசீலனையில்</div>
+          <div id="statPending" class="text-3xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-blue-600">
+          <div class="text-xs text-slate-500 font-semibold" data-i18n="statProgress">நடவடிக்கையில்</div>
+          <div id="statProgress" class="text-3xl font-extrabold text-blue-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-civicGreen">
+          <div class="text-xs text-slate-500 font-semibold" data-i18n="statResolved">தீர்க்கப்பட்டவை</div>
+          <div id="statResolved" class="text-3xl font-extrabold text-civicGreen mt-1">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMIT GRIEVANCE -->
+    <section id="view-submit" class="view-section hidden fade-in max-w-4xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border-t-4 border-navy">
+        <h2 class="text-2xl font-extrabold text-navy mb-2" data-i18n="submitTitle">புகார் பதிவு செய்க</h2>
+        <p class="text-sm text-slate-500 mb-6" data-i18n="fixedNote">மாவட்டம், தாலுகா மற்றும் ஊராட்சி நிரந்தரமாக நிர்ணயிக்கப்பட்டுள்ளன.</p>
+
+        <form id="grievanceForm" onsubmit="submitGrievance(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="districtLabel">மாவட்டம் (Fixed)</label>
+              <input type="text" id="fixedDistrict" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm font-semibold text-navy" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="talukLabel">தாலுகா (Fixed)</label>
+              <input type="text" id="fixedTaluk" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm font-semibold text-navy" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="panchayatLabel">ஊராட்சி (Fixed)</label>
+              <input type="text" id="fixedPanchayat" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm font-semibold text-navy" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="nameLabel">புகார் அளிப்பவர் பெயர் *</label>
+              <input id="gName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="streetLabel">தெரு / பகுதி *</label>
+              <input id="gStreet" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="categoryLabel">பிரச்சனையின் வகை *</label>
+              <select id="gCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <option value="Drinking Water">குடிநீர் வசதி / Drinking Water</option>
+                <option value="Roads & Transport">சாலை & போக்குவரத்து / Roads</option>
+                <option value="Street Lights">தெருவிளக்கு / Street Lights</option>
+                <option value="Sanitation">கழிவுநீர் & சுகாதாரம் / Sanitation</option>
+                <option value="Others">பிற பிரச்சனைகள் / Others</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="phoneLabel">கைபேசி எண் *</label>
+              <input id="gPhone" type="tel" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="descLabel">பிரச்சனையின் விவரம் *</label>
+            <textarea id="gDesc" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">புகைப்படம் இணைக்க (Photo Attachment)</label>
+            <input id="gPhoto" type="file" accept="image/*" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+          </div>
+
+          <button type="submit" class="bg-navy hover:bg-navyLight text-white font-bold px-6 py-3 rounded-xl shadow" data-i18n="submitBtn">
+            புகாரைச் சமர்ப்பிக்கவும்
+          </button>
+        </form>
+
+        <div id="submitResult" class="hidden mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900"></div>
+      </div>
+    </section>
+
+    <!-- TRACK GRIEVANCE -->
+    <section id="view-track" class="view-section hidden fade-in max-w-4xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border-t-4 border-gold">
+        <h2 class="text-2xl font-extrabold text-navy mb-4" data-i18n="trackTitle">புகார் நிலை அறிக</h2>
+        <div class="flex gap-2 mb-6">
+          <input id="trackInput" type="text" placeholder="MK-1001" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button onclick="trackGrievance()" class="bg-navy text-white font-bold px-5 py-2.5 rounded-xl" data-i18n="searchBtn">தேடு</button>
+        </div>
+        <div id="trackResult" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section id="view-plans" class="view-section hidden fade-in max-w-5xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border-t-4 border-civicGreen">
+        <h2 class="text-2xl font-extrabold text-navy mb-2" data-i18n="plansTitle">எதிர்காலச் செயல்திட்டங்கள்</h2>
+        <p class="text-sm text-slate-500 mb-6" data-i18n="plansSub">விரைவில் (Coming Soon) செயல்படுத்தப்பட உள்ள திட்டங்கள்.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+            <span class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-2">Coming Soon</span>
+            <h3 class="font-bold text-navy" data-i18n="plan1">தூய்மை & குடிநீர் திட்டம்</h3>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+            <span class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-2">Coming Soon</span>
+            <h3 class="font-bold text-navy" data-i18n="plan2">ஸ்மார்ட் தெருவிளக்கு</h3>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+            <span class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-2">Coming Soon</span>
+            <h3 class="font-bold text-navy" data-i18n="plan3">இளைஞர் கல்வி & வேலைவாய்ப்பு</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS (Public - Only Approved/Published) -->
+    <section id="view-announcements" class="view-section hidden fade-in max-w-4xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border-t-4 border-navy">
+        <h2 class="text-2xl font-extrabold text-navy mb-4" data-i18n="announcementsTitle">அறிவிப்புகள்</h2>
+        <div id="announcementsList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="view-contact" class="view-section hidden fade-in max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border-t-4 border-gold text-center">
+        <h2 class="text-2xl font-extrabold text-navy mb-2" data-i18n="contactTitle">தொடர்புக்கு</h2>
+        <p class="text-sm text-slate-600 mb-6" data-i18n="contactSub">அதிகாரப்பூர்வ மின்னஞ்சல் முகவரி:</p>
+        <a href="mailto:makkalpirathinithi.info@gmail.com" class="inline-flex items-center gap-2 bg-navy text-goldLight font-bold px-6 py-3 rounded-xl">
+          <i class="fa-solid fa-envelope"></i> makkalpirathinithi.info@gmail.com
+        </a>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view-section hidden fade-in max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border-t-4 border-navy space-y-6">
+        <div class="flex flex-wrap items-center gap-4 border-b border-slate-200 pb-5">
+          <div class="relative">
+            <img id="profilePhotoPreview" src="" alt="Profile" class="hidden w-20 h-20 rounded-full object-cover border-2 border-gold" />
+            <div id="profilePhotoFallback" class="w-20 h-20 rounded-full bg-navy text-goldLight font-extrabold text-2xl flex items-center justify-center border-2 border-gold">U</div>
+          </div>
+          <div class="space-y-1.5">
+            <h2 class="text-2xl font-extrabold text-navy" data-i18n="profile">சுயவிவரம்</h2>
+            <label class="inline-flex items-center gap-2 text-xs font-bold bg-amber-50 hover:bg-gold text-navy border border-gold px-3 py-1.5 rounded-lg cursor-pointer">
+              <i class="fa-solid fa-camera"></i> புகைப்படம் மாற்று (Edit Photo)
+              <input id="profilePhotoInput" type="file" accept="image/*" onchange="updateProfilePhoto(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <form onsubmit="saveProfileDetails(event)" class="space-y-4 text-sm">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">பெயர்</label>
+              <input id="profName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1 flex items-center justify-between">
+                <span>மொபைல் எண்</span>
+                <span id="profPhoneLockBadge" class="text-[11px] font-semibold text-slate-500"></span>
+              </label>
+              <input id="profPhone" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1 flex items-center justify-between">
+              <span>இமெயில்</span>
+              <span id="profEmailLockBadge" class="text-[11px] font-semibold text-slate-500"></span>
+            </label>
+            <input id="profEmail" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <label class="block text-xs font-bold text-slate-700">முகவரி</label>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">தெரு</label>
+                <input id="profStreet" type="text" placeholder="தெரு / பகுதி" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ஊராட்சி</label>
+                <input id="profPanchayat" type="text" placeholder="ஆத்தூர் ஊராட்சி" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">தாலுக்கா</label>
+                <input id="profTaluk" type="text" placeholder="மயிலாடுதுறை தாலுக்கா" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">மாவட்டம்</label>
+                <input id="profDistrict" type="text" placeholder="மயிலாடுதுறை மாவட்டம்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="bg-navy hover:bg-navyLight text-white font-bold px-5 py-2.5 rounded-xl">
+            பெயர் & முகவரி சேமி
+          </button>
+        </form>
+
+        <form onsubmit="changeUserPassword(event)" class="border-t border-slate-200 pt-5 space-y-3 text-sm">
+          <h3 class="font-bold text-navy">பாஸ்வேர்ட் மாற்ற (Change Password)</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="newUserPass" type="password" minlength="6" required placeholder="புதிய பாஸ்வேர்டு" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <input id="confirmUserPass" type="password" minlength="6" required placeholder="புதிய பாஸ்வேர்டை உறுதி செய்க" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+          </div>
+          <button type="submit" class="bg-civicGreen text-white font-bold px-5 py-2.5 rounded-xl">
+            பாஸ்வேர்டு மாற்று
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ADMIN & MANAGER DASHBOARD -->
+    <section id="view-admin" class="view-section hidden fade-in max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-navy">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy" id="dashboardHeading">அட்மின் டாஷ்போர்டு</h2>
+            <p class="text-xs text-slate-500" id="dashboardRoleNote"></p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <button onclick="switchDashTab('complaints')" id="dtab-complaints" class="px-4 py-2 rounded-xl bg-navy text-white" data-i18n="dtabComplaints">புகார்கள்</button>
+            <button onclick="switchDashTab('announcements')" id="dtab-announcements" class="px-4 py-2 rounded-xl bg-slate-100 text-navy" data-i18n="dtabAnnouncements">அறிவிப்புகள் & ஒப்புதல்</button>
+            <button onclick="switchDashTab('managers')" id="dtab-managers" class="px-4 py-2 rounded-xl bg-slate-100 text-navy" data-i18n="dtabManagers">மேனேஜர் ID</button>
+            
+          </div>
+        </div>
+
+        <!-- TAB 1: COMPLAINTS -->
+        <div id="dash-complaints" class="space-y-3">
+          <h3 class="font-bold text-navy mb-2" data-i18n="complaintsHeading">வந்த புகார்கள் & நிலை</h3>
+          <div id="adminComplaints" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: ANNOUNCEMENTS + PHOTO + PDF + APPROVAL -->
+        <div id="dash-announcements" class="hidden space-y-6">
+          <form onsubmit="createAnnouncement(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+            <h3 class="font-bold text-navy text-base" data-i18n="newAnnHeading">புதிய அறிவிப்பு / பிரதி உருவாக்க (Photo / PDF)</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="annTitleInput" type="text" required placeholder="தலைப்பு / Title" class="px-4 py-2.5 rounded-xl border bg-white text-sm" />
+              <select id="annTypeInput" class="px-4 py-2.5 rounded-xl border bg-white text-sm">
+                <option value="Notice">அறிவிப்பு / Notice</option>
+                <option value="Press Release">பத்திரிகைச் செய்தி / Press Release</option>
+                <option value="Circular">சுற்றறிக்கை / Circular</option>
+              </select>
+            </div>
+            <textarea id="annBodyInput" rows="3" required placeholder="அறிவிப்பு விவரம் / Description" class="w-full px-4 py-2.5 rounded-xl border bg-white text-sm"></textarea>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="annPhotoLabel">புகைப்படம் (Image)</label>
+                <input id="annPhotoInput" type="file" accept="image/*" class="w-full text-xs border rounded-xl p-2 bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="annPdfLabel">PDF கோப்பு (PDF File)</label>
+                <input id="annPdfInput" type="file" accept="application/pdf" class="w-full text-xs border rounded-xl p-2 bg-white" />
+              </div>
+            </div>
+            <button type="submit" class="bg-navy hover:bg-navyLight text-white font-bold px-6 py-2.5 rounded-xl text-sm" data-i18n="submitForApproval">
+              ஒப்புதலுக்கு அனுப்பு / சேர்
+            </button>
+          </form>
+
+          <div id="adminAnnouncementsList" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 3: MANAGER ACCOUNTS (Admin Only) -->
+        <div id="dash-managers" class="hidden space-y-5">
+          <div id="managerLockedMsg" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm">
+            மேனேஜர் ID உருவாக்கும் வசதி Admin-க்கு மட்டுமே உள்ளது.
+          </div>
+          <form id="createManagerForm" onsubmit="createManagerAccount(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 grid sm:grid-cols-4 gap-3">
+            <input id="mgrName" type="text" required placeholder="மேனேஜர் பெயர்" class="px-3.5 py-2.5 rounded-xl border bg-white text-sm" />
+            <input id="mgrId" type="text" required placeholder="Manager ID (எ.கா. mgr01)" class="px-3.5 py-2.5 rounded-xl border bg-white text-sm" />
+            <input id="mgrPass" type="password" required placeholder="கடவுச்சொல்" class="px-3.5 py-2.5 rounded-xl border bg-white text-sm" />
+            <button type="submit" class="bg-civicGreen text-white font-bold px-4 py-2.5 rounded-xl text-sm" data-i18n="createMgrBtn">ID உருவாக்கு</button>
+          </form>
+          <div id="managersList" class="space-y-2"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navyDark text-slate-300 py-6 text-center text-xs sm:text-sm border-t-4 border-gold">
+    மக்கள் குரல் (MAKKAL KURAL) • makkalpirathinithi.info@gmail.com
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-navy"><i class="fa-solid fa-xmark text-xl"></i></button>
+      <div class="flex gap-1.5 mb-5 text-xs font-bold">
+        <button onclick="switchAuthTab('login')" id="tab-login" class="flex-1 py-2 rounded-lg bg-navy text-white" data-i18n="loginShort">உள்நுழைவு</button>
+        <button onclick="switchAuthTab('register')" id="tab-register" class="flex-1 py-2 rounded-lg bg-slate-100 text-navy" data-i18n="registerShort">பதிவு</button>
+        <button onclick="switchAuthTab('admin')" id="tab-admin" class="flex-1 py-2 rounded-lg bg-slate-100 text-navy" data-i18n="staffShort">அட்மின் / மேனேஜர்</button>
+      </div>
+
+      <div id="citizenAuthNotice" class="text-xs text-navy font-semibold bg-amber-50 border border-gold/60 rounded-xl px-3 py-2 mb-3">
+        பொதுமக்கள் பயன்பாட்டிற்கு மட்டுமே (Email / Mobile OTP சரிபார்ப்பு அவசியம்).
+      </div>
+
+      <form id="form-login" onsubmit="handleUserLogin(event)" class="space-y-3">
+        <input id="loginIdentifier" type="text" required placeholder="Email அல்லது Mobile Number (+91...)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+        <input id="loginPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 bg-navy text-white font-bold py-2.5 rounded-xl" data-i18n="loginShort">உள்நுழை</button>
+          <button type="button" onclick="sendLoginOtp()" class="px-3.5 py-2.5 rounded-xl border border-gold text-navy font-bold text-xs bg-amber-50">OTP அனுப்பு</button>
+        </div>
+        <div id="loginOtpBox" class="hidden space-y-2 pt-1">
+          <input id="loginOtpInput" type="text" maxlength="6" placeholder="6-digit OTP" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+          <button type="button" onclick="verifyLoginOtp()" class="w-full bg-civicGreen text-white font-bold py-2 rounded-xl text-xs">OTP உறுதி செய்து உள்நுழை</button>
+        </div>
+      </form>
+
+      <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3">
+        <input id="regName" type="text" required placeholder="முழுப் பெயர் / Full Name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+        <input id="regIdentifier" type="text" required placeholder="Email அல்லது Mobile Number (+91...)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+        <input id="regPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+        <button type="button" onclick="sendRegisterOtp()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-sm">
+          OTP அனுப்பு
+        </button>
+        <div id="regOtpBox" class="hidden space-y-2 pt-1">
+          <input id="regOtpInput" type="text" maxlength="6" placeholder="OTP உள்ளிடவும்" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+          <button type="submit" class="w-full bg-civicGreen text-white font-bold py-2.5 rounded-xl">OTP உறுதி செய்து ID உருவாக்கு</button>
+        </div>
+      </form>
+
+      <form id="form-admin" onsubmit="handleSupabaseStaffLogin(event)" class="hidden space-y-3">
+        <div class="text-xs text-rose-700 font-semibold bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">அட்மினைத் தவிர்த்து மற்றவர்களுக்கு உள்நுழைய அனுமதி மறுக்கப்படும்.</div>
+        <input id="staffEmail" type="email" required placeholder="Admin / Manager Email" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+        <input id="staffPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
+        <button type="submit" class="w-full bg-gold text-navy font-extrabold py-2.5 rounded-xl" data-i18n="staffLoginBtn">உள்ளே செல்க</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- External Supabase Config (Keep outside public repo if needed) -->
+  <script src="./mk-config.js" onerror="window.__MK_NO_EXT_CFG=true"></script>
+  <script>
+    window.MK_CONFIG = Object.assign({}, window.MK_CONFIG || {}, {
+      supabase: {
+        url: "https://xslsqcyowkteuurvvtva.supabase.co",
+        key: "sb_publishable__51-BQrkndRMi3rVAwwg4g_WALHW8qc",
+        table: "makkal_kural_state"
+      }
+    });
+  </script>
+  <script>
+    const STORAGE_KEY = 'makkal_kural_final_v1';
+    const I18N = {
+      ta: {
+        brandTitle: 'மக்கள் குரல்',
+        navHome: 'முகப்பு', navSubmit: 'புகார் அளிக்க', navTrack: 'புகார் நிலை',
+        navPlans: 'செயல்திட்டங்கள்', navAnnouncements: 'அறிவிப்புகள்', navContact: 'தொடர்புக்கு',
+        loginRegister: 'உள்நுழைவு / பதிவு', loginShort: 'உள்நுழைவு', registerShort: 'பதிவு',
+        staffShort: 'அட்மின் / மேனேஜர்', staffLogin: 'அட்மின் / மேனேஜர் உள்நுழைவு', staffLoginBtn: 'உள்ளே செல்க',
+        profile: 'சுயவிவரம்', logout: 'வெளியேறு',
+        heroBadge: 'மக்கள் சேவைக்கு அர்ப்பணிக்கப்பட்ட தளம்',
+        heroTitle: 'வணக்கம்! மக்கள் குரல் தளம் உங்களை அன்புடன் வரவேற்கிறது.',
+        heroMessage: 'நம் ஊரின் வளர்ச்சியே என் முதல் இலக்கு. உங்கள் பகுதியின் குறைகள், கோரிக்கைகள் மற்றும் ஆலோசனைகளை இங்கு தயங்காமல் பதிவு செய்யுங்கள். உங்களின் குரலாக நின்று, ஒவ்வொரு பிரச்சனைக்கும் விரைவான தீர்வு காண என்னால் முடிந்த அனைத்தையும் செய்வேன் என மனதார வாக்குறுதி அளிக்கிறேன்.',
+        ctaSubmit: 'புகார் பதிவு செய்க', ctaTrack: 'புகார் நிலை அறிக',
+        leaderName: 'மு.லா.முஹம்மது ஹாரிஸ்', leaderCaption: 'வணக்கம் • உங்கள் குரலாக நான் இருப்பேன்', portraitSub: 'வணக்கம் • உங்கள் குரல்',
+        tickerBadge: 'அறிவிப்பு',
+        statTotal: 'மொத்தப் புகார்கள்', statPending: 'பரிசீலனையில்', statProgress: 'நடவடிக்கையில்', statResolved: 'தீர்க்கப்பட்டவை',
+        submitTitle: 'புகார் பதிவு செய்க',
+        fixedNote: 'மாவட்டம், தாலுகா மற்றும் ஊராட்சி நிரந்தரமாக நிர்ணயிக்கப்பட்டுள்ளன.',
+        districtLabel: 'மாவட்டம் (Fixed)', talukLabel: 'தாலுகா (Fixed)', panchayatLabel: 'ஊராட்சி (Fixed)',
+        districtVal: 'மயிலாடுதுறை மாவட்டம்', talukVal: 'மயிலாடுதுறை தாலுகா', panchayatVal: 'ஆத்தூர் ஊராட்சி',
+        nameLabel: 'புகார் அளிப்பவர் பெயர் *', streetLabel: 'தெரு / பகுதி *', categoryLabel: 'பிரச்சனையின் வகை *',
+        phoneLabel: 'கைபேசி எண் *', descLabel: 'பிரச்சனையின் விவரம் *', submitBtn: 'புகாரைச் சமர்ப்பிக்கவும்',
+        trackTitle: 'புகார் நிலை அறிக', searchBtn: 'தேடு',
+        plansTitle: 'எதிர்காலச் செயல்திட்டங்கள்', plansSub: 'விரைவில் (Coming Soon) செயல்படுத்தப்பட உள்ள திட்டங்கள்.',
+        plan1: 'தூய்மை & குடிநீர் திட்டம்', plan2: 'ஸ்மார்ட் தெருவிளக்கு', plan3: 'இளைஞர் கல்வி & வேலைவாய்ப்பு',
+        announcementsTitle: 'அறிவிப்புகள்', contactTitle: 'தொடர்புக்கு', contactSub: 'அதிகாரப்பூர்வ மின்னஞ்சல் முகவரி:',
+        dtabComplaints: 'புகார்கள்', dtabAnnouncements: 'அறிவிப்புகள் & ஒப்புதல்', dtabManagers: 'மேனேஜர் ID',
+        complaintsHeading: 'வந்த புகார்கள் & நிலை', newAnnHeading: 'புதிய அறிவிப்பு / பிரதி உருவாக்க (Photo / PDF)',
+        annPhotoLabel: 'புகைப்படம் (Image)', annPdfLabel: 'PDF கோப்பு (PDF File)', submitForApproval: 'ஒப்புதலுக்கு அனுப்பு / சேர்',
+        createMgrBtn: 'ID உருவாக்கு',
+        dtabSecurity: 'அட்மின் பாதுகாப்பு', securityHeading: 'அட்மின் ID, பாஸ்வேர்டு & லாகின் கோட் மாற்றம்',
+        adminIdLabel: 'புதிய Admin ID', adminPassLabel: 'புதிய பாஸ்வேர்டு', adminCodeLabel: 'புதிய Login Code',
+        saveSecurityBtn: 'மாற்றங்களைச் சேமி', resetSecurityBtn: 'Default-க்கு மாற்று'
+      },
+      en: {
+        brandTitle: 'MAKKAL KURAL',
+        navHome: 'Home', navSubmit: 'Submit Complaint', navTrack: 'Track Status',
+        navPlans: 'Action Plans', navAnnouncements: 'Announcements', navContact: 'Contact',
+        loginRegister: 'Login / Register', loginShort: 'Login', registerShort: 'Register',
+        staffShort: 'Admin / Manager', staffLogin: 'Admin / Manager Login', staffLoginBtn: 'Sign In',
+        profile: 'Profile', logout: 'Logout',
+        heroBadge: 'Dedicated to Public Service',
+        heroTitle: 'Vanakkam! Makkal Kural warmly welcomes you.',
+        heroMessage: 'Developing our village is my primary mission. Submit your grievances, requests, and suggestions here without hesitation. I sincerely promise to stand as your voice and work for timely resolution of every issue.',
+        ctaSubmit: 'File a Complaint', ctaTrack: 'Track Complaint',
+        leaderName: 'M.L. Mohamed Haris', leaderCaption: 'Vanakkam • I will be your voice', portraitSub: 'Vanakkam • Your Voice',
+        tickerBadge: 'Notice',
+        statTotal: 'Total Complaints', statPending: 'Pending', statProgress: 'In Progress', statResolved: 'Resolved',
+        submitTitle: 'File a Complaint',
+        fixedNote: 'District, Taluk, and Panchayat are fixed.',
+        districtLabel: 'District (Fixed)', talukLabel: 'Taluk (Fixed)', panchayatLabel: 'Panchayat (Fixed)',
+        districtVal: 'Mayiladuthurai District', talukVal: 'Mayiladuthurai Taluk', panchayatVal: 'Aathoor Panchayat',
+        nameLabel: 'Complainant Name *', streetLabel: 'Street / Area *', categoryLabel: 'Issue Category *',
+        phoneLabel: 'Mobile Number *', descLabel: 'Issue Details *', submitBtn: 'Submit Complaint',
+        trackTitle: 'Track Complaint Status', searchBtn: 'Search',
+        plansTitle: 'Future Action Plans', plansSub: 'Initiatives rolling out soon.',
+        plan1: 'Cleanliness & Drinking Water', plan2: 'Smart Street Lighting', plan3: 'Youth Education & Jobs',
+        announcementsTitle: 'Announcements', contactTitle: 'Contact Us', contactSub: 'Official email address:',
+        dtabComplaints: 'Complaints', dtabAnnouncements: 'Announcements & Approval', dtabManagers: 'Manager IDs',
+        complaintsHeading: 'Incoming Complaints & Status', newAnnHeading: 'Create Announcement / Draft (Photo / PDF)',
+        annPhotoLabel: 'Photo (Image)', annPdfLabel: 'PDF File', submitForApproval: 'Submit for Approval / Save',
+        createMgrBtn: 'Create ID',
+        dtabSecurity: 'Admin Security', securityHeading: 'Change Admin ID, Password & Login Code',
+        adminIdLabel: 'New Admin ID', adminPassLabel: 'New Password', adminCodeLabel: 'New Login Code',
+        saveSecurityBtn: 'Save Changes', resetSecurityBtn: 'Reset Default'
+      }
+    };
+
+    const defaultState = {
+      lang: 'ta',
+      adminConfig: { id: 'admin', passwordHash: '', loginCodeHash: '', legacyPlain: false },
+      backendConfig: { mode: 'supabase', url: 'https://xslsqcyowkteuurvvtva.supabase.co', key: 'sb_publishable__51-BQrkndRMi3rVAwwg4g_WALHW8qc', table: 'makkal_kural_state' },
+      auditLog: [],
+      users: [],
+      currentUser: null,
+      staffSession: null, // { role: 'admin' | 'manager', id: '...', name: '...' }
+      managers: [], // { id, name, password }
+      complaints: [],
+      announcements: [
+        {
+          id: 1,
+          type: 'Notice',
+          title: 'மக்கள் குரல் புகார் சேவை தொடங்கப்பட்டுள்ளது.',
+          body: 'உங்கள் பகுதி குறைகளை Tracking ID மூலம் கண்காணிக்கலாம்.',
+          photo: '',
+          pdfName: '',
+          pdfData: '',
+          status: 'Approved',
+          date: new Date().toLocaleDateString('ta-IN')
+        }
+      ]
+    };
+
+
+    async function sha256Hex(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function addAudit(action) {
+      const actor = state.staffSession ? `${state.staffSession.role}:${state.staffSession.id}` : 'public';
+      state.auditLog = [{ time: new Date().toISOString(), actor, action }, ...(state.auditLog || [])].slice(0, 50);
+    }
+
+    function getEffectiveBackendConfig() {
+      const ext = (window.MK_CONFIG && window.MK_CONFIG.supabase) ? window.MK_CONFIG.supabase : null;
+      if (ext && ext.url && ext.key) {
+        return {
+          mode: 'supabase',
+          url: String(ext.url).replace(/\/+$/, ''),
+          key: String(ext.key),
+          table: ext.table || 'makkal_kural_state'
+        };
+      }
+      return state.backendConfig || { mode: 'local', url: '', key: "sb_publishable__51-BQrkndRMi3rVAwwg4g_WALHW8qc", table: 'makkal_kural_state' };
+    }
+
+    async function ensureSecurityHashes() {
+      const extAdmin = (window.MK_CONFIG && window.MK_CONFIG.admin) ? window.MK_CONFIG.admin : null;
+      if (!state.adminConfig) state.adminConfig = { id: '', passwordHash: '', loginCodeHash: '' };
+      if (extAdmin) {
+        if (extAdmin.id) state.adminConfig.id = extAdmin.id;
+        if (extAdmin.passwordHash) state.adminConfig.passwordHash = extAdmin.passwordHash;
+        else if (extAdmin.password) state.adminConfig.passwordHash = await sha256Hex(extAdmin.password);
+        if (extAdmin.loginCodeHash) state.adminConfig.loginCodeHash = extAdmin.loginCodeHash;
+        else if (extAdmin.loginCode) state.adminConfig.loginCodeHash = await sha256Hex(extAdmin.loginCode);
+      }
+      for (const m of (state.managers || [])) {
+        if (m.password && !m.passwordHash) {
+          m.passwordHash = await sha256Hex(m.password);
+          delete m.password;
+        }
+      }
+    }
+
+    function setBackendMsg(text, isErr = false) {
+      const el = document.getElementById('backendMsg');
+      el.classList.remove('hidden');
+      el.className = `text-xs font-bold ${isErr ? 'text-red-600' : 'text-emerald-700'}`;
+      el.textContent = text;
+    }
+
+    function saveBackendConfig(e) {
+      e.preventDefault();
+      if (!state.staffSession || state.staffSession.role !== 'admin') return;
+      state.backendConfig = {
+        mode: cfgBackendMode.value,
+        url: cfgBackendUrl.value.trim().replace(/\/+$/, ''),
+        key: cfgBackendKey.value.trim(),
+        table: (cfgBackendTable.value || 'makkal_kural_state').trim()
+      };
+      addAudit('Updated backend sync config (' + state.backendConfig.mode + ')');
+      saveState();
+      setBackendMsg('Backend configuration saved.');
+    }
+
+    async function syncPushToBackend() {
+      const cfg = getEffectiveBackendConfig();
+      if (cfg.mode === 'local' || !cfg.url) return setBackendMsg('Set Supabase / REST API URL first.', true);
+      try {
+        const payload = {
+          id: 'primary',
+          updated_at: new Date().toISOString(),
+          data: {
+            adminConfig: state.adminConfig,
+            managers: state.managers,
+            complaints: state.complaints,
+            announcements: state.announcements,
+            auditLog: state.auditLog
+          }
+        };
+        const headers = { 'Content-Type': 'application/json' };
+        if (cfg.key) {
+          headers['apikey'] = cfg.key;
+          headers['Authorization'] = 'Bearer ' + cfg.key;
+        }
+        const endpoint = cfg.mode === 'supabase'
+          ? `${cfg.url}/rest/v1/${cfg.table}?on_conflict=id`
+          : `${cfg.url}/sync`;
+        if (cfg.mode === 'supabase') headers['Prefer'] = 'resolution=merge-duplicates';
+        const res = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        addAudit('Pushed state to backend');
+        saveState();
+        setBackendMsg('Synced to backend successfully.');
+      } catch (err) {
+        setBackendMsg('Push failed: ' + err.message, true);
+      }
+    }
+
+    async function syncPullFromBackend() {
+      const cfg = getEffectiveBackendConfig();
+      if (cfg.mode === 'local' || !cfg.url) return setBackendMsg('Set Supabase / REST API URL first.', true);
+      try {
+        const headers = {};
+        if (cfg.key) {
+          headers['apikey'] = cfg.key;
+          headers['Authorization'] = 'Bearer ' + cfg.key;
+        }
+        const endpoint = cfg.mode === 'supabase'
+          ? `${cfg.url}/rest/v1/${cfg.table}?id=eq.primary&select=data`
+          : `${cfg.url}/sync`;
+        const res = await fetch(endpoint, { headers });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = await res.json();
+        const remote = Array.isArray(rows) ? rows[0]?.data : rows?.data;
+        if (!remote) return setBackendMsg('No remote record found.', true);
+        state.adminConfig = remote.adminConfig || state.adminConfig;
+        state.managers = remote.managers || state.managers;
+        state.complaints = remote.complaints || state.complaints;
+        state.announcements = remote.announcements || state.announcements;
+        state.auditLog = remote.auditLog || state.auditLog;
+        addAudit('Pulled state from backend');
+        saveState();
+        setBackendMsg('Pulled from backend successfully.');
+      } catch (err) {
+        setBackendMsg('Pull failed: ' + err.message, true);
+      }
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        adminConfig: state.adminConfig,
+        managers: state.managers,
+        complaints: state.complaints,
+        announcements: state.announcements,
+        auditLog: state.auditLog
+      }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'makkal-kural-backup.json';
+      a.click();
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (d.adminConfig) state.adminConfig = d.adminConfig;
+          if (Array.isArray(d.managers)) state.managers = d.managers;
+          if (Array.isArray(d.complaints)) state.complaints = d.complaints;
+          if (Array.isArray(d.announcements)) state.announcements = d.announcements;
+          if (Array.isArray(d.auditLog)) state.auditLog = d.auditLog;
+          addAudit('Imported JSON backup');
+          saveState();
+          setBackendMsg('Backup imported.');
+        } catch {
+          setBackendMsg('Invalid JSON file.', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+
+    function getSupa() {
+      const s = (window.MK_CONFIG && window.MK_CONFIG.supabase) ? window.MK_CONFIG.supabase : null;
+      if (!s || !s.url || !s.key) return null;
+      return { url: String(s.url).replace(/\/+$/, ''), key: String(s.key) };
+    }
+
+    async function loadSiteMediaFromSupabase() {
+      const supa = getSupa();
+      if (!supa) return;
+      try {
+        const res = await fetch(`${supa.url}/rest/v1/site_settings?id=eq.primary&select=logo_url,leader_photo_url`, {
+          headers: { apikey: supa.key, Authorization: 'Bearer ' + supa.key }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        const row = rows && rows[0];
+        if (row) {
+          if (row.logo_url) {
+            const logoImg = document.getElementById('headerLogoImg');
+            if (logoImg) { logoImg.src = row.logo_url; logoImg.classList.remove('hidden'); }
+          }
+          if (row.leader_photo_url) {
+            const leaderImg = document.getElementById('heroPortraitImg');
+            if (leaderImg) { leaderImg.src = row.leader_photo_url; leaderImg.classList.remove('hidden'); }
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function handleSupabaseStaffLogin(e) {
+      e.preventDefault();
+      const supa = getSupa();
+      if (!supa) {
+        return alert('அட்மின் பகுதிக்கு லாகின் செய்ய உங்களுக்கு அனுமதி இல்லை.');
+      }
+      const email = document.getElementById('staffEmail').value.trim();
+      const password = document.getElementById('staffPass').value;
+      try {
+        const authRes = await fetch(`${supa.url}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: supa.key },
+          body: JSON.stringify({ email, password })
+        });
+        const authData = await authRes.json();
+        if (!authRes.ok || !authData.access_token) {
+          return alert('அட்மின் பகுதிக்கு லாகின் செய்ய உங்களுக்கு அனுமதி இல்லை.');
+        }
+        const roleRes = await fetch(`${supa.url}/rest/v1/staff_roles?user_id=eq.${authData.user.id}&select=role,display_name`, {
+          headers: { apikey: supa.key, Authorization: 'Bearer ' + authData.access_token }
+        });
+        const roles = await roleRes.json();
+        const roleRow = roles && roles[0];
+        if (!roleRow) {
+          return alert('அட்மின் பகுதிக்கு லாகின் செய்ய உங்களுக்கு அனுமதி இல்லை.');
+        }
+        state.staffSession = {
+          role: roleRow.role,
+          id: authData.user.email,
+          name: roleRow.display_name || authData.user.email,
+          token: authData.access_token
+        };
+        saveState();
+        closeAuthModal();
+        navigate('admin');
+      } catch (err) {
+        alert('அட்மின் பகுதிக்கு லாகின் செய்ய உங்களுக்கு அனுமதி இல்லை.');
+      }
+    }
+
+    function loadState() {
+      try {
+        return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'ta' ? 'en' : 'ta';
+      document.documentElement.lang = state.lang;
+      saveState();
+    }
+
+    function navigate(view) {
+      if (view === 'admin' && !state.staffSession) {
+        openAuthModal('admin');
+        return;
+      }
+      if ((view === 'submit' || view === 'track') && !state.currentUser && !state.staffSession) {
+        alert('புகார் அளிக்கவும் புகார் நிலையைப் பார்க்கவும் முதலில் உள்நுழையவும்.');
+        openAuthModal('login');
+        return;
+      }
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+      document.getElementById('floatingHomeBtn').classList.toggle('hidden', view === 'home');
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDashTab(tab) {
+      ['complaints', 'announcements', 'managers'].forEach(t => {
+        document.getElementById('dash-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('dtab-' + t);
+        btn.className = t === tab
+          ? 'px-4 py-2 rounded-xl bg-navy text-white'
+          : 'px-4 py-2 rounded-xl bg-slate-100 text-navy';
+      });
+    }
+
+    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+    function toggleProfileDropdown(forceClose = false) {
+      const dd = document.getElementById('profileDropdown');
+      if (forceClose) dd.classList.add('hidden');
+      else dd.classList.toggle('hidden');
+    }
+
+    function openAuthModal(tab = 'login') {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthTab(tab);
+    }
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+    function switchAuthTab(tab) {
+      ['login', 'register', 'admin'].forEach(t => {
+        document.getElementById('form-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        btn.className = t === tab ? 'flex-1 py-2 rounded-lg bg-navy text-white' : 'flex-1 py-2 rounded-lg bg-slate-100 text-navy';
+      });
+    }
+
+
+    let pendingOtp = { purpose: '', target: '', code: '', expires: 0 };
+
+    function isEmailTarget(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function isPhoneTarget(v) { return /^\+?[0-9]{10,15}$/.test(v.replace(/[\s-]/g, '')); }
+
+    async function sendSupabaseOtp(target) {
+      const supa = getSupa();
+      if (supa) {
+        const body = isEmailTarget(target) ? { email: target } : { phone: target.replace(/[\s-]/g, '') };
+        const res = await fetch(`${supa.url}/auth/v1/otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: supa.key },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error('OTP send failed');
+        return { mode: 'supabase' };
+      }
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      return { mode: 'local', code };
+    }
+
+    async function sendLoginOtp() {
+      const target = document.getElementById('loginIdentifier').value.trim();
+      if (!isEmailTarget(target) && !isPhoneTarget(target)) {
+        return alert('சரியான Email அல்லது Mobile Number உள்ளிடவும்.');
+      }
+      try {
+        const r = await sendSupabaseOtp(target);
+        pendingOtp = { purpose: 'login', target, code: r.code || '', expires: Date.now() + 180000 };
+        document.getElementById('loginOtpBox').classList.remove('hidden');
+        alert(r.mode === 'supabase' ? 'OTP அனுப்பப்பட்டுள்ளது.' : `Demo OTP: ${r.code}`);
+      } catch {
+        alert('OTP அனுப்ப முடியவில்லை.');
+      }
+    }
+
+    async function verifyLoginOtp() {
+      const otp = document.getElementById('loginOtpInput').value.trim();
+      const target = pendingOtp.target;
+      const supa = getSupa();
+      if (supa) {
+        const body = isEmailTarget(target)
+          ? { email: target, token: otp, type: 'email' }
+          : { phone: target.replace(/[\s-]/g, ''), token: otp, type: 'sms' };
+        const res = await fetch(`${supa.url}/auth/v1/verify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: supa.key },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.access_token) return alert('OTP தவறானது.');
+        state.currentUser = { name: target.split('@')[0], email: target, verifiedOtp: true };
+        saveState();
+        closeAuthModal();
+        return;
+      }
+      if (pendingOtp.purpose !== 'login' || Date.now() > pendingOtp.expires || otp !== pendingOtp.code) {
+        return alert('OTP தவறானது அல்லது காலாவதியானது.');
+      }
+      const found = (state.users || []).find(u => u.contact === target);
+      state.currentUser = found || { name: target, email: target, verifiedOtp: true };
+      saveState();
+      closeAuthModal();
+    }
+
+    async function sendRegisterOtp() {
+      const name = document.getElementById('regName').value.trim();
+      const target = document.getElementById('regIdentifier').value.trim();
+      const pass = document.getElementById('regPass').value;
+      if (!name || (!isEmailTarget(target) && !isPhoneTarget(target)) || pass.length < 6) {
+        return alert('பெயர், சரியான Email/Mobile மற்றும் குறைந்தது 6 எழுத்து Password உள்ளிடவும்.');
+      }
+      try {
+        const r = await sendSupabaseOtp(target);
+        pendingOtp = { purpose: 'register', target, code: r.code || '', expires: Date.now() + 180000, draft: { name, contact: target, password: pass } };
+        document.getElementById('regOtpBox').classList.remove('hidden');
+        alert(r.mode === 'supabase' ? 'OTP அனுப்பப்பட்டுள்ளது.' : `Demo OTP: ${r.code}`);
+      } catch {
+        alert('OTP அனுப்ப முடியவில்லை.');
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const otp = document.getElementById('regOtpInput').value.trim();
+      const target = document.getElementById('regIdentifier').value.trim();
+      const supa = getSupa();
+      if (supa) {
+        const body = isEmailTarget(target)
+          ? { email: target, token: otp, type: 'email' }
+          : { phone: target.replace(/[\s-]/g, ''), token: otp, type: 'sms' };
+        const res = await fetch(`${supa.url}/auth/v1/verify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: supa.key },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.access_token) return alert('OTP சரிபார்ப்பு தோல்வி. ID உருவாக்கப்படவில்லை.');
+      } else {
+        if (pendingOtp.purpose !== 'register' || pendingOtp.target !== target || Date.now() > pendingOtp.expires || otp !== pendingOtp.code) {
+          return alert('OTP சரிபார்ப்பு தோல்வி. ID உருவாக்கப்படவில்லை.');
+        }
+      }
+      const user = {
+        name: document.getElementById('regName').value.trim(),
+        contact: target,
+        email: target,
+        password: document.getElementById('regPass').value,
+        verifiedOtp: true
+      };
+      state.users.push(user);
+      state.currentUser = user;
+      pendingOtp = { purpose: '', target: '', code: '', expires: 0 };
+      saveState();
+      closeAuthModal();
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('loginIdentifier').value.trim();
+      const passVal = document.getElementById('loginPass').value;
+      const found = (state.users || []).find(u => (u.contact === idVal || u.email === idVal) && u.password === passVal);
+      if (!found) return alert('தவறான Email/Mobile அல்லது Password.');
+      state.currentUser = found;
+      saveState();
+      closeAuthModal();
+    }
+
+    async function handleStaffLogin(e) {
+      e.preventDefault();
+      const id = staffId.value.trim();
+      const pass = staffPass.value;
+      const code = (staffCode.value || '').trim();
+      await ensureSecurityHashes();
+      const cfg = state.adminConfig;
+      const passOk = (await sha256Hex(pass)) === cfg.passwordHash;
+      const codeOk = !cfg.loginCodeHash || (await sha256Hex(code)) === cfg.loginCodeHash;
+      if (id === cfg.id && passOk) {
+        if (!codeOk) {
+          return alert(state.lang === 'ta' ? 'அட்மின் Login Code தவறானது.' : 'Invalid Admin Login Code.');
+        }
+        state.staffSession = { role: 'admin', id: cfg.id, name: 'Admin' };
+        addAudit('Admin logged in');
+        saveState();
+        closeAuthModal();
+        navigate('admin');
+        return;
+      }
+      const passHash = await sha256Hex(pass);
+      const mgr = state.managers.find(m => m.id === id && (m.passwordHash === passHash || m.password === pass));
+      if (mgr) {
+        state.staffSession = { role: 'manager', id: mgr.id, name: mgr.name };
+        addAudit('Manager logged in');
+        saveState();
+        closeAuthModal();
+        navigate('admin');
+        return;
+      }
+      alert(state.lang === 'ta' ? 'ID, பாஸ்வேர்டு அல்லது Login Code தவறானது.' : 'Invalid ID, password, or Login Code.');
+    }
+
+    async function updateAdminSecurity(e) {
+      e.preventDefault();
+      if (!state.staffSession || state.staffSession.role !== 'admin') return;
+      const newId = cfgAdminId.value.trim();
+      const newPass = cfgAdminPass.value;
+      const newCode = cfgAdminCode.value.trim();
+      if (!newId || !newPass || !newCode) return;
+      state.adminConfig = {
+        id: newId,
+        passwordHash: await sha256Hex(newPass),
+        loginCodeHash: await sha256Hex(newCode)
+      };
+      state.staffSession.id = newId;
+      addAudit('Updated Admin ID, password & login code');
+      saveState();
+      const msg = document.getElementById('securitySavedMsg');
+      msg.classList.remove('hidden');
+      msg.textContent = state.lang === 'ta' ? 'பாதுகாப்பாக மாற்றப்பட்டது (SHA-256).' : 'Updated securely (SHA-256).';
+    }
+
+    async function resetAdminSecurityDefault() {
+      if (!state.staffSession || state.staffSession.role !== 'admin') return;
+      state.adminConfig = {
+        id: 'admin',
+        passwordHash: await sha256Hex('admin123'),
+        loginCodeHash: await sha256Hex('MK-ADMIN')
+      };
+      state.staffSession.id = 'admin';
+      addAudit('Reset Admin security to default');
+      saveState();
+    }
+
+    
+    async function updateProfilePhoto(e) {
+      const file = e.target.files[0];
+      if (!file || !state.currentUser) return;
+      const data = await readFileAsDataURL(file);
+      state.currentUser.photo = data;
+      const idx = (state.users || []).findIndex(u => u.email === state.currentUser.email || u.contact === state.currentUser.contact);
+      if (idx >= 0) state.users[idx].photo = data;
+      saveState();
+    }
+
+    function applyFreezeState(inputEl, badgeEl, isFrozen) {
+      if (!inputEl) return;
+      inputEl.readOnly = !!isFrozen;
+      inputEl.disabled = !!isFrozen;
+      inputEl.setAttribute('aria-readonly', isFrozen ? 'true' : 'false');
+      if (isFrozen) {
+        inputEl.className = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed select-none';
+        if (badgeEl) badgeEl.textContent = '🔒 பதிவு செய்த பின் மாற்ற முடியாது';
+      } else {
+        inputEl.className = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800';
+        if (badgeEl) badgeEl.textContent = '';
+      }
+    }
+
+    function saveProfileDetails(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      const u = state.currentUser;
+      const addrObj = {
+        street: document.getElementById('profStreet').value.trim(),
+        panchayat: document.getElementById('profPanchayat').value.trim(),
+        taluk: document.getElementById('profTaluk').value.trim(),
+        district: document.getElementById('profDistrict').value.trim()
+      };
+      u.name = document.getElementById('profName').value.trim();
+      u.addressParts = addrObj;
+      u.address = [addrObj.street, addrObj.panchayat, addrObj.taluk, addrObj.district].filter(Boolean).join(', ');
+
+      // Keep registered/verified contact frozen; only allow setting once if completely empty & unregistered
+      const phoneInput = document.getElementById('profPhone');
+      const emailInput = document.getElementById('profEmail');
+      if (!u.phone && !phoneInput.disabled) {
+        const val = phoneInput.value.trim();
+        if (val) { u.phone = val; u.phoneFrozen = true; }
+      }
+      if (!u.email && !emailInput.disabled) {
+        const val = emailInput.value.trim();
+        if (val) { u.email = val; u.emailFrozen = true; }
+      }
+
+      const idx = (state.users || []).findIndex(x =>
+        (u.email && (x.email === u.email || x.contact === u.email)) ||
+        (u.phone && (x.phone === u.phone || x.contact === u.phone)) ||
+        (u.contact && x.contact === u.contact)
+      );
+      if (idx >= 0) {
+        state.users[idx].name = u.name;
+        state.users[idx].address = u.address;
+        state.users[idx].addressParts = u.addressParts;
+        state.users[idx].phone = u.phone || state.users[idx].phone;
+        state.users[idx].email = u.email || state.users[idx].email;
+        state.users[idx].phoneFrozen = state.users[idx].phoneFrozen || u.phoneFrozen;
+        state.users[idx].emailFrozen = state.users[idx].emailFrozen || u.emailFrozen;
+      }
+      saveState();
+      alert('சுயவிவரம் சேமிக்கப்பட்டது.');
+    }
+
+    function changeUserPassword(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      const p1 = document.getElementById('newUserPass').value;
+      const p2 = document.getElementById('confirmUserPass').value;
+      if (p1 !== p2) return alert('பாஸ்வேர்டு பொருந்தவில்லை.');
+      state.currentUser.password = p1;
+      const idx = (state.users || []).findIndex(u => u.email === state.currentUser.email || u.contact === state.currentUser.contact);
+      if (idx >= 0) state.users[idx].password = p1;
+      e.target.reset();
+      saveState();
+      alert('பாஸ்வேர்டு மாற்றப்பட்டது.');
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      state.staffSession = null;
+      saveState();
+      navigate('home');
+    }
+
+    function createManagerAccount(e) {
+      e.preventDefault();
+      if (!state.staffSession || state.staffSession.role !== 'admin') return;
+      const id = mgrId.value.trim();
+      if (state.managers.some(m => m.id === id)) return alert('Manager ID already exists.');
+      sha256Hex(mgrPass.value).then(h => { state.managers.push({ id, name: mgrName.value.trim(), passwordHash: h }); addAudit('Created manager ' + id); saveState(); });
+      e.target.reset();
+      saveState();
+    }
+
+    function deleteManagerAccount(id) {
+      if (!state.staffSession || state.staffSession.role !== 'admin') return;
+      state.managers = state.managers.filter(m => m.id !== id);
+      saveState();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function createAnnouncement(e) {
+      e.preventDefault();
+      const photoFile = annPhotoInput.files[0];
+      const pdfFile = annPdfInput.files[0];
+      const photo = await readFileAsDataURL(photoFile);
+      const pdfData = await readFileAsDataURL(pdfFile);
+      const isAdmin = state.staffSession && state.staffSession.role === 'admin';
+
+      state.announcements.unshift({
+        id: Date.now(),
+        title: annTitleInput.value.trim(),
+        type: annTypeInput.value,
+        body: annBodyInput.value.trim(),
+        photo,
+        pdfName: pdfFile ? pdfFile.name : '',
+        pdfData,
+        status: isAdmin ? 'Approved' : 'Pending Approval',
+        date: new Date().toLocaleDateString(state.lang === 'ta' ? 'ta-IN' : 'en-IN')
+      });
+      e.target.reset();
+      saveState();
+    }
+
+    function approveAnnouncement(id, status) {
+      if (!state.staffSession || state.staffSession.role !== 'admin') return;
+      const a = state.announcements.find(x => x.id === id);
+      if (a) { a.status = status; saveState(); }
+    }
+
+    function deleteAnnouncement(id) {
+      if (!state.staffSession || state.staffSession.role !== 'admin') return;
+      state.announcements = state.announcements.filter(x => x.id !== id);
+      saveState();
+    }
+
+    async function submitGrievance(e) {
+      e.preventDefault();
+      if (!state.currentUser && !state.staffSession) { openAuthModal('login'); return; }
+      const id = 'MK-' + (1001 + state.complaints.length);
+      const photoFile = document.getElementById('gPhoto')?.files?.[0];
+      const photoData = photoFile ? await readFileAsDataURL(photoFile) : '';
+      state.complaints.unshift({
+        id,
+        name: gName.value.trim(),
+        street: gStreet.value.trim(),
+        category: gCategory.value,
+        phone: gPhone.value.trim(),
+        desc: gDesc.value.trim(),
+        photo: photoData,
+        status: 'Pending',
+        date: new Date().toLocaleDateString(state.lang === 'ta' ? 'ta-IN' : 'en-IN')
+      });
+      saveState();
+      e.target.reset();
+      const box = document.getElementById('submitResult');
+      box.classList.remove('hidden');
+      box.innerHTML = state.lang === 'ta'
+        ? `புகார் பதிவு செய்யப்பட்டது! உங்கள் <strong>Tracking ID: ${id}</strong>`
+        : `Complaint submitted! Your <strong>Tracking ID: ${id}</strong>`;
+    }
+
+    function trackGrievance() {
+      if (!state.currentUser && !state.staffSession) { openAuthModal('login'); return; }
+      const q = trackInput.value.trim().toUpperCase();
+      const found = state.complaints.find(c => c.id === q);
+      const box = document.getElementById('trackResult');
+      if (!found) {
+        box.innerHTML = `<div class="text-red-600 text-sm">${state.lang === 'ta' ? 'புகார் கிடைக்கவில்லை.' : 'Complaint not found.'}</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="p-4 rounded-xl border bg-slate-50">
+          <div class="font-bold text-navy">${found.id} • ${found.category}</div>
+          <div class="text-sm text-slate-600">${found.street} | <strong>${found.status}</strong></div>
+          <p class="text-sm mt-2">${found.desc}</p>
+        </div>`;
+    }
+
+    function updateStatus(id, status) {
+      const c = state.complaints.find(x => x.id === id);
+      if (c) { c.status = status; saveState(); }
+    }
+
+    function renderAll() {
+      const t = I18N[state.lang] || I18N.ta;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      document.getElementById('langToggleText').textContent = state.lang === 'ta' ? 'EN' : 'தமிழ்';
+      document.getElementById('fixedDistrict').value = t.districtVal;
+      document.getElementById('fixedTaluk').value = t.talukVal;
+      document.getElementById('fixedPanchayat').value = t.panchayatVal;
+
+      // Stats
+      document.getElementById('statTotal').textContent = state.complaints.length;
+      document.getElementById('statPending').textContent = state.complaints.filter(c => c.status === 'Pending').length;
+      document.getElementById('statProgress').textContent = state.complaints.filter(c => c.status === 'In Progress').length;
+      document.getElementById('statResolved').textContent = state.complaints.filter(c => c.status === 'Resolved').length;
+
+      // Staff Nav & Dashboard Access
+      const staff = state.staffSession;
+      const isAdmin = staff && staff.role === 'admin';
+      document.getElementById('staffNavBtn').classList.toggle('hidden', !staff);
+      if (staff) {
+        document.getElementById('staffNavLabel').textContent = isAdmin ? (state.lang === 'ta' ? 'அட்மின்' : 'Admin') : (state.lang === 'ta' ? 'மேனேஜர்' : 'Manager');
+        document.getElementById('dashboardHeading').textContent = isAdmin ? (state.lang === 'ta' ? 'அட்மின் டாஷ்போர்டு' : 'Admin Dashboard') : (state.lang === 'ta' ? 'மேனேஜர் டாஷ்போர்டு' : 'Manager Dashboard');
+        document.getElementById('dashboardRoleNote').textContent = `${staff.role.toUpperCase()} • ${staff.name} (${staff.id})`;
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+
+      // User Auth UI
+      const u = state.currentUser;
+      document.getElementById('authLoginBtn').classList.toggle('hidden', !!u);
+      document.getElementById('authProfileArea').classList.toggle('hidden', !u);
+      if (u) {
+        headerAvatar.textContent = u.name.charAt(0).toUpperCase();
+        headerUserName.textContent = u.name;
+        ddName.textContent = u.name;
+        ddRole.textContent = 'USER';
+        
+        const contactVal = u.contact || '';
+        const isEmailContact = isEmailTarget(contactVal);
+        const phoneVal = u.phone || (!isEmailContact ? contactVal : '');
+        const emailVal = u.email || (isEmailContact ? contactVal : '');
+        const phoneFrozen = Boolean(phoneVal || u.phoneFrozen || u.verifiedOtp && !isEmailContact);
+        const emailFrozen = Boolean(emailVal || u.emailFrozen || u.verifiedOtp && isEmailContact);
+        if (phoneFrozen) u.phoneFrozen = true;
+        if (emailFrozen) u.emailFrozen = true;
+
+        document.getElementById('profName').value = u.name || '';
+        const profPhoneEl = document.getElementById('profPhone');
+        const profEmailEl = document.getElementById('profEmail');
+        profPhoneEl.value = phoneVal;
+        profEmailEl.value = emailVal;
+        applyFreezeState(profPhoneEl, document.getElementById('profPhoneLockBadge'), phoneFrozen);
+        applyFreezeState(profEmailEl, document.getElementById('profEmailLockBadge'), emailFrozen);
+
+        const parts = u.addressParts || {};
+        document.getElementById('profStreet').value = parts.street || '';
+        document.getElementById('profPanchayat').value = parts.panchayat || 'ஆத்தூர் ஊராட்சி';
+        document.getElementById('profTaluk').value = parts.taluk || 'மயிலாடுதுறை தாலுக்கா';
+        document.getElementById('profDistrict').value = parts.district || 'மயிலாடுதுறை மாவட்டம்';
+        const pImg = document.getElementById('profilePhotoPreview');
+        const pFb = document.getElementById('profilePhotoFallback');
+        const hAv = document.getElementById('headerAvatar');
+        if (u.photo) {
+          pImg.src = u.photo; pImg.classList.remove('hidden'); pFb.classList.add('hidden');
+          hAv.innerHTML = `<img src="${u.photo}" alt="Avatar" class="w-full h-full object-cover" />`;
+        } else {
+          pImg.classList.add('hidden'); pFb.classList.remove('hidden');
+          pFb.textContent = (u.name || 'U').charAt(0).toUpperCase();
+        }
+
+      }
+
+      // Public Approved Announcements
+      const approved = state.announcements.filter(a => a.status === 'Approved');
+      document.getElementById('tickerText').textContent = approved.map(a => a.title).join('  •  ');
+      document.getElementById('announcementsList').innerHTML = approved.length
+        ? approved.map(a => `
+          <div class="p-4 rounded-xl border bg-slate-50 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-navy">${a.title}</span>
+              <span class="text-xs text-slate-500">${a.type || 'Notice'} • ${a.date}</span>
+            </div>
+            <p class="text-sm text-slate-700">${a.body || ''}</p>
+            ${a.photo ? `<img src="${a.photo}" alt="${a.title}" class="max-h-64 rounded-lg border object-contain" />` : ''}
+            ${a.pdfData ? `<a href="${a.pdfData}" download="${a.pdfName || 'announcement.pdf'}" class="inline-flex items-center gap-2 text-xs font-bold text-navy bg-amber-100 px-3 py-1.5 rounded-lg"><i class="fa-solid fa-file-pdf text-red-600"></i> ${a.pdfName || 'PDF'}</a>` : ''}
+          </div>
+        `).join('')
+        : '<div class="text-sm text-slate-500">No announcements.</div>';
+
+      // Admin Announcements Approval List
+      document.getElementById('adminAnnouncementsList').innerHTML = state.announcements.map(a => `
+        <div class="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
+          <div class="space-y-1">
+            <div class="font-bold text-navy">${a.title} <span class="text-xs px-2 py-0.5 rounded-full ${a.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${a.status}</span></div>
+            <div class="text-xs text-slate-500">${a.type || 'Notice'} • ${a.date}${a.pdfName ? ' • PDF: ' + a.pdfName : ''}</div>
+          </div>
+          ${isAdmin ? `
+            <div class="flex gap-2">
+              <button onclick="approveAnnouncement(${a.id}, 'Approved')" class="px-3 py-1.5 rounded-lg bg-civicGreen text-white text-xs font-bold">Approve</button>
+              <button onclick="approveAnnouncement(${a.id}, 'Pending Approval')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Hold</button>
+              <button onclick="deleteAnnouncement(${a.id})" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">Delete</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      // Admin Complaints
+      document.getElementById('adminComplaints').innerHTML = state.complaints.length
+        ? state.complaints.map(c => `
+          <div class="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-navy">${c.id} - ${c.category} (${c.name})</div>
+              <div class="text-xs text-slate-500">${c.street} • ${c.phone}</div>
+              <div class="text-sm mt-1">${c.desc}</div>${c.photo ? `<img src="${c.photo}" alt="Attachment" class="mt-2 max-h-40 rounded-lg border object-contain" />` : ''}
+            </div>
+            <select onchange="updateStatus('${c.id}', this.value)" class="border rounded-lg px-3 py-1.5 text-sm">
+              <option ${c.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+              <option ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+            </select>
+          </div>
+        `).join('')
+        : '<div class="text-sm text-slate-500">No complaints yet.</div>';
+
+      // Managers List
+      document.getElementById('managersList').innerHTML = state.managers.length
+        ? state.managers.map(m => `
+          <div class="p-3 rounded-xl border flex items-center justify-between bg-slate-50 text-sm">
+            <div><strong>${m.name}</strong> • ID: <span class="font-mono">${m.id}</span></div>
+            ${isAdmin ? `<button onclick="deleteManagerAccount('${m.id}')" class="text-xs font-bold text-red-600 hover:underline">Remove</button>` : ''}
+          </div>
+        `).join('')
+        : '<div class="text-xs text-slate-500">No managers created yet.</div>';
+
+      const bcfg = getEffectiveBackendConfig();
+      const badge = document.getElementById('backendStatusBadge');
+      if (badge) {
+        badge.textContent = (bcfg.mode === 'supabase' && bcfg.url) ? 'Supabase Ready' : 'External / Local';
+      }
+      const auditEl = document.getElementById('auditLogList');
+      if (auditEl) {
+        auditEl.innerHTML = (state.auditLog || []).length
+          ? state.auditLog.map(a => `<div class="p-2 rounded bg-white border"><span class="font-mono text-[11px] text-slate-400">${a.time.slice(0,19).replace('T',' ')}</span> • <strong>${a.actor}</strong> • ${a.action}</div>`).join('')
+          : '<div class="text-slate-400">No audit entries yet.</div>';
+      }
+    }
+    loadSiteMediaFromSupabase().finally(() => renderAll());
+  </script>
+</body>
+</html>
